@@ -399,8 +399,10 @@
             <li>Your custom deck gets installed</li>
           </ol>
         </div>
-        <!-- Replace YOUR_FORM_ID with a Formspree (formspree.io) form ID so bookings reach your inbox. -->
-        <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- Bookings are emailed to Matt by FormSubmit (formsubmit.co). The first submission sends Matt a one-time confirmation email. -->
+        <form class="form" action="https://formsubmit.co/matt@decklifeservice.com" method="POST">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_subject" value="New booking request: decklifeservice.com">
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>

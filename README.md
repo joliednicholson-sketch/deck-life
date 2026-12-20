@@ -15,7 +15,7 @@ Static website for **decklifeservice.com**, the site for DeckLife (Deck Life Ser
 Search `index.html` for these:
 
 - `matt@decklifeservice.com`: your email (change it if you use a different address)
-- `YOUR_FORM_ID`: create a free form at https://formspree.io and paste its ID so booking requests go to your inbox
+- Booking form: sent to matt@decklifeservice.com through FormSubmit; the first submission asks Matt to confirm by email
 - Gallery: photos live in `assets/gallery/`. To add one, copy a `<figure class="g …">` block in the gallery section and point it at the new file
 - Hours (`Mon–Sat, 8am–5pm`) and the services and materials lists, if they differ from what you offer
 
