@@ -23,7 +23,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "DeckLife",
-    "legalName": "Deck Life Service LLC",
+    "legalName": "DeckLife LLC",
     "logo": "https://decklifeservice.com/assets/logo.png",
     "description": "Better boating starts from the deck up. Custom boat decking in Wilmington, NC, designed to enhance every day on the water.",
     "url": "https://decklifeservice.com/",
@@ -74,7 +74,7 @@
             (910) 319-8793
           </a>
         </div>
-        <p class="winter-line winter-only"><a href="#spring">Winter special: book now for spring and save <span class="todo">[X]</span>%. &rarr;</a></p>
+        <p class="winter-line winter-only"><a href="#spring">Winter special: book now for spring and save 15%. &rarr;</a></p>
         </div>
         <figure class="hero-photo">
           <img src="assets/photos/truck-and-boat.webp" width="1744" height="702" alt="Matt Nicholson standing between the DeckLife truck and a boat on its trailer, both with DeckLife decals, Wilmington NC">
@@ -377,11 +377,11 @@
         <div class="offers">
           <article class="offer">
             <h3>Book now, install in spring</h3>
-            <p>Reserve your spring install this winter and get <span class="todo">[X]</span>% off. We template your boat now, while it&rsquo;s out of the water, and install as soon as the weather turns.</p>
+            <p>Reserve your spring install this winter and get 15% off. We template your boat now, while it&rsquo;s out of the water, and install as soon as the weather turns.</p>
           </article>
           <article class="offer">
             <h3>Small pads, big difference</h3>
-            <p>Helm, step, swim and cooler pads cut to fit, installed in an hour or two, any time of year. From $<span class="todo">[X]</span>.</p>
+            <p>Helm, step, swim and cooler pads cut to fit, installed in an hour or two, any time of year.</p>
           </article>
           <article class="offer">
             <h3>Give a better deck</h3>
@@ -447,9 +447,8 @@
           <label class="full">Anything else?<textarea name="message" rows="3" placeholder="Colors, finish, areas to cover, marina name…"></textarea></label>
           <button type="submit" class="btn full">Request booking</button>
           <p class="form-note full">We use your details only to contact you about your quote.</p>
-          <p class="form-note full">Appointments offered: <span class="todo">[days: confirming with Matt]</span></p>
-          <!-- PRICING PLACEHOLDER: no prices go live until Matt confirms them. -->
-          <p class="form-note full">Every boat is quoted after a free on-site look; removal of old decking is quoted separately. <span class="todo">[Price range: waiting on Matt]</span></p>
+          <p class="form-note full">We&rsquo;re booking weekend appointments (Saturday and Sunday) for now.</p>
+          <p class="form-note full">Every boat is quoted individually.</p>
         </form>
       </div>
     </section>
@@ -501,7 +500,7 @@
         <a href="mailto:matt@decklifeservice.com">matt@decklifeservice.com</a>
       </p>
       <p class="footer-bio">Better boating starts from the deck up. ⚓<br>Custom decking designed to enhance every day on the water.</p>
-      <p class="fine">&copy; <span id="year"></span> Deck Life Service LLC. All rights reserved.</p>
+      <p class="fine">&copy; <span id="year"></span> DeckLife LLC. All rights reserved.</p>
     </div>
   </footer>
 
@@ -522,6 +521,13 @@
 
     // Bookings can't be made for past dates.
     const d = new Date();
+    // Weekend appointments only for now: ask for a Saturday or Sunday.
+    const bookDate = document.getElementById('book-date');
+    bookDate.addEventListener('input', () => {
+      const day = bookDate.value ? new Date(bookDate.value + 'T12:00:00').getDay() : 6;
+      bookDate.setCustomValidity(day === 0 || day === 6 ? '' : 'We\'re booking weekend appointments for now. Please pick a Saturday or Sunday.');
+    });
+
     document.getElementById('book-date').min =
       `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     // Show the floating button only once the hero's own buttons have scrolled away.

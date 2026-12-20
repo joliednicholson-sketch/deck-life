@@ -290,7 +290,7 @@ img { max-width: 100%; }
 .about-copy p { color: var(--muted); font-size: 1.05rem; max-width: 640px; }
 
 /* Own photos at the front of the gallery */
-.own-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.own-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
 .own-photos .g { aspect-ratio: 4 / 3; }
 .own-photos .g img { height: 100%; }
 .own-photos .photo-needed { aspect-ratio: 4 / 3; min-height: 0; }
