@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DeckLife | Boat Decking in Wilmington, NC</title>
+  <title>DeckLife | Custom Boat Decking in Wilmington, NC</title>
   <meta name="description" content="Better boating starts from the deck up. Custom boat decking in Wilmington, NC, designed to enhance every day on the water.">
   <link rel="canonical" href="https://decklifeservice.com/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0b3954">
-  <meta property="og:title" content="DeckLife | Custom Boat Decking">
+  <meta property="og:title" content="DeckLife | Custom Boat Decking in Wilmington, NC">
   <meta property="og:image" content="https://decklifeservice.com/assets/decklife-banner.webp">
   <meta property="og:description" content="Custom, durable boat decking for Wilmington, NC boaters. Book a free quote.">
   <meta property="og:url" content="https://decklifeservice.com/">
@@ -176,7 +176,7 @@
             <p>Pick any top and bottom color combination, then add one of 18 standard patterns or a custom design.</p>
           </article>
           <article class="material">
-            <div class="swatch swatch-logo" aria-hidden="true"><span>YOUR LOGO</span></div>
+            <div class="swatch swatch-logo" aria-hidden="true"><span>CUSTOM LOGO</span></div>
             <h3>Logos &amp; custom details</h3>
             <p>Laser-etched or engraved boat names and logos, with finished beveled edges.</p>
           </article>
@@ -357,8 +357,10 @@
             <li>Your custom deck gets installed</li>
           </ol>
         </div>
-        <!-- Replace YOUR_FORM_ID with a Formspree (formspree.io) form ID so bookings reach your inbox. -->
-        <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- Bookings are emailed to Matt by FormSubmit (formsubmit.co). The first submission sends Matt a one-time confirmation email. -->
+        <form class="form" action="https://formsubmit.co/matt@decklifeservice.com" method="POST">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_subject" value="New booking request: decklifeservice.com">
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
@@ -379,6 +381,8 @@
               <option>Partial / pads only</option>
               <option>Repair / replacement</option>
               <option>Logo / custom design</option>
+              <option class="winter-only">Winter booking for spring install</option>
+              <option>Gift certificate</option>
               <option>Cleaning &amp; care</option>
               <option>Not sure yet</option>
             </select>
@@ -393,6 +397,7 @@
           </label>
           <label class="full">Anything else?<textarea name="message" rows="3" placeholder="Colors, finish, areas to cover, marina name…"></textarea></label>
           <button type="submit" class="btn full">Request booking</button>
+          <p class="form-note full">We use your details only to contact you about your quote.</p>
         </form>
       </div>
     </section>
@@ -472,6 +477,11 @@
     const onScroll = () => cta.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // Winter offers come down on April 1, 2027 (work order: take the winter card down by 4/1/2027).
+    if (new Date() >= new Date('2027-04-01T00:00:00')) {
+      document.querySelectorAll('.winter-only').forEach(el => el.remove());
+    }
   </script>
 </body>
 </html>

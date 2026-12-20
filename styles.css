@@ -271,6 +271,8 @@ img { max-width: 100%; }
 .site-footer a { color: var(--seafoam); text-decoration: none; }
 .fine { font-size: .85rem; opacity: .7; }
 
+.form-note { margin: 0; font-size: .85rem; color: var(--muted); text-align: center; }
+
 .mobile-cta { display: none; }
 
 @media (max-width: 900px) {
